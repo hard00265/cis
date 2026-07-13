@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %} 
+
+{% block content %}
+<div>
+    <h1 class="md-typescale-display-small">Login</h1>
+    <form novalidate method="post">
+       {% csrf_token %}
+        {% for field in form %}
+        <div style="width: 100%; margin-bottom: 16px;">
+            <md-outlined-text-field
+                label="{{ field.label }}"
+                name="{{ field.name }}"
+                {% if field.value %} value="{{ field.value }}" {% endif %}
+                type="{{ field.field.widget.input_type }}"
+                supporting-text="{{ field.help_text }}"
+                {% if field.errors %} 
+                    error 
+                    error-text="{{ field.errors.as_text|striptags }}" 
+                {% endif %}>
+                style="width: 100%;"
+            </md-outlined-text-field>
+        </div>
+        {% endfor %}
+        <md-filled-button type="submit">Login</md-filled-button>
+    </form>
+    <p class="md-typescale-body-medium">Need an account? <a href="{% url 'signup' %}">Create account</a></p>
+    <p></p>
+</div>
+{% endblock %}
