@@ -1,0 +1,99 @@
+{% extends 'layout.html' %}
+
+{% block title %}{% if object %}Edit Patient{% else %}New Patient{% endif %}{% endblock %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 600px;
+        background-color: var(--md-sys-color-surface);
+        border: 1px solid var(--md-sys-color-outline);
+        border-radius: 12px;
+        padding: 24px;
+        margin-top: 16px;
+    }
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    .full-width {
+        grid-column: span 2;
+    }
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 32px;
+        border-top: 1px solid var(--md-sys-color-outline-variant, #CAC4D0);
+        padding-top: 16px;
+    }
+    md-outlined-text-field {
+        width: 100%;
+    }
+</style>
+
+<h1 style="font-size: 28px; font-weight: 400; margin: 0;">
+    {% if object %}Edit Patient: {{ object.first_name }}{% else %}Register New Patient{% endif %}
+</h1>
+
+<div class="form-container">
+    <form method="POST" action="">
+        {% csrf_token %}
+        
+        <div class="form-grid">
+            <!-- If you are rendering standard Django forms manually -->
+            <div>
+                <md-outlined-text-field 
+                    label="First Name" 
+                    name="first_name" 
+                    value="{{ form.first_name.value|default_if_none:'' }}" 
+                    required>
+                </md-outlined-text-field>
+                {{ form.first_name.errors }}
+            </div>
+
+            <div>
+                <md-outlined-text-field 
+                    label="Last Name" 
+                    name="last_name" 
+                    value="{{ form.last_name.value|default_if_none:'' }}" 
+                    required>
+                </md-outlined-text-field>
+                {{ form.last_name.errors }}
+            </div>
+
+            <div class="full-width">
+                <md-outlined-text-field 
+                    label="Email Address" 
+                    name="email" 
+                    type="email"
+                    value="{{ form.email.value|default_if_none:'' }}">
+                </md-outlined-text-field>
+                {{ form.email.errors }}
+            </div>
+
+            <div class="full-width">
+                <md-outlined-text-field 
+                    label="Medical History / Notes" 
+                    name="notes" 
+                    type="textarea"
+                    rows="4"
+                    value="{{ form.notes.value|default_if_none:'' }}">
+                </md-outlined-text-field>
+                {{ form.notes.errors }}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'patient_list' %}" style="text-decoration: none;">
+                <md-text-button type="button">Cancel</md-text-button>
+            </a>
+            <md-filled-button type="submit">
+                {% if object %}Save Changes{% else %}Create Patient{% endif %}
+            </md-filled-button>
+        </div>
+    </form>
+</div>
+{% endblock %}

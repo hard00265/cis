@@ -2,29 +2,29 @@
 {% block title %}Sign Up{% endblock %}
 
 {% block content %}
-<div>
+<div class="auth-page">
+  <div class="auth-card">
     <h1 class="md-typescale-display-small">Create account</h1>
-
-    <form novalidate method="post" style="max-width: 360px;">
-        {% csrf_token %}
-        {% for field in form %}
-        <div style="width: 100%; margin-bottom: 16px;">
-            <md-outlined-text-field
-                label="{{ field.label }}"
-                name="{{ field.name }}"
-                {% if field.value %} value="{{ field.value }}" {% endif %}
-                type="{{ field.field.widget.input_type }}"
-                supporting-text="{{ field.help_text }}"
-                {% if field.errors %} 
-                    error 
-                    error-text="{{ field.errors.as_text|striptags }}" 
-                {% endif %}>
-                style="width: 100%;"
-            </md-outlined-text-field>
+    <form novalidate method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="auth-field">
+          <md-outlined-text-field
+            label="{{ field.label }}"
+            name="{{ field.name }}"
+            {% if field.value %}value="{{ field.value }}"{% endif %}
+            type="{{ field.field.widget.input_type }}"
+            supporting-text="{{ field.help_text }}"
+            {% if field.errors %}
+              error
+              error-text="{{ field.errors.as_text|striptags }}"
+            {% endif %}
+          ></md-outlined-text-field>
         </div>
-        {% endfor %}
-        <md-filled-button type="submit">Create Account</md-filled-button>
+      {% endfor %}
+      <md-filled-button type="submit">Create Account</md-filled-button>
     </form>
-    <p  class="md-typescale-body-medium">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    <p class="md-typescale-body-medium">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+  </div>
 </div>
 {% endblock %}

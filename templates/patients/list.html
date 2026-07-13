@@ -1,0 +1,98 @@
+{% extends 'layout.html' %}
+
+{% block title %}Patients List{% endblock %}
+
+{% block inner_content %}
+<style>
+    .header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+    .m3-table-container {
+        background-color: var(--md-sys-color-surface);
+        border: 1px solid var(--md-sys-color-outline);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .m3-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+    .m3-table th {
+        background-color: var(--md-sys-color-surface-variant);
+        color: var(--md-sys-color-on-surface-variant);
+        font-weight: 500;
+        padding: 16px;
+        font-size: 14px;
+    }
+    .m3-table td {
+        padding: 16px;
+        color: var(--md-sys-color-on-surface);
+        border-top: 1px solid var(--md-sys-color-outline-variant, #CAC4D0);
+    }
+    .m3-table tr:hover {
+        background-color: rgba(103, 80, 164, 0.04); /* Subtle primary hover state */
+    }
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 16px;
+        font-size: 12px;
+        font-weight: 500;
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+    }
+</style>
+<div class="header-actions">
+    <h1 style="font-size: 28px; font-weight: 400; margin: 0;">Patients Roster</h1>
+    <md-outlined-text-field type="search" value="0" placeholder="Search">
+    </md-outlined-text-field>
+    <a href="{% url 'patient_create' %}" style="text-decoration: none;">
+        <md-filled-button>
+            <span slot="icon" class="material-symbols-rounded">person_add</span>
+            Add Patient
+        </md-filled-button>
+    </a>
+</div>
+
+<div class="m3-table-container">
+    <table class="m3-table">
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>Full Name</th>
+                <th>Date of Birth</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+            <tr>
+                <td>#{{ patient.id|stringformat:"04d" }}</td>
+                <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                <td>{{ patient.dob|date:"M d, Y" }}</td>
+                <td><span class="status-badge">{{ patient.status|default:"Active" }}</span></td>
+                <td>
+                    <md-icon-button href="{% url 'patient_detail' patient.id %}">
+                        <md-icon class="material-symbols-rounded">visibility</md-icon>
+                    </md-icon-button>
+                    <md-icon-button href="{% url 'patient_update' patient.id %}">
+                        <md-icon class="material-symbols-rounded">edit</md-icon>
+                    </md-icon-button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 32px; color: var(--md-sys-color-outline);">
+                    <span class="material-symbols-rounded" style="font-size: 48px; margin-bottom: 8px; display: block;">group_off</span>
+                    No patients found. Add a new patient to get started.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

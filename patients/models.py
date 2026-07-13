@@ -13,7 +13,7 @@ class Patient(models.Model):
         max_length=1,
         choices=GENDER_CHOICES,
     )
-    dob= models.DateField()
+    dob = models.DateField()
     address = models.CharField(max_length=80)
 
     def register(self):
@@ -21,7 +21,11 @@ class Patient(models.Model):
 
     def update(self):
         pass
-
-    def search(self):
-        pass
-
+    
+    @classmethod
+    def search(cls, query):
+        if not query:
+            return cls.objects.all()
+            
+        # Ensure 'return' is present here
+        return cls.objects.filter(first_name__icontains=query)

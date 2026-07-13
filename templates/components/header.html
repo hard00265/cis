@@ -1,0 +1,28 @@
+<header class="app-header">
+  <span class="profile-menu-anchor">
+    <md-icon-button id="menu-anchor">
+      <div class="avatar">
+        {% if request.user.get_full_name %}
+          {{ request.user.get_full_name|first|upper }}
+        {% else %}
+          {{ request.user.username|first|upper }}
+        {% endif %}
+      </div>
+    </md-icon-button>
+    <md-menu id="profile-menu" anchor="menu-anchor">
+      <md-menu-item data-href="{% url 'logout' %}">
+        <span slot="start" class="material-symbols-rounded">logout</span>
+        <div slot="headline">Logout</div>
+      </md-menu-item>
+    </md-menu>
+  </span>
+</header>
+
+<script type="module">
+  const anchorEl = document.getElementById("menu-anchor");
+  const menuEl = document.getElementById("profile-menu");
+
+  anchorEl.addEventListener("click", () => {
+    menuEl.open = !menuEl.open;
+  });
+</script>

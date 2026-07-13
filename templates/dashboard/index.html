@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block inner_content %}
+<section class="dashboard-greeting">
+  <h1 class="md-typescale-headline-medium">
+    Welcome back, Dr. {{ doctor.name|default:request.user.get_full_name|default:request.user.username }}
+  </h1>
+  <p class="md-typescale-body-medium">Here's what's happening today.</p>
+</section>
+
+<section class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-icon">
+      <span class="material-symbols-rounded">groups</span>
+    </div>
+    <div>
+      <div class="stat-value md-typescale-headline-small">{{ stats.patients }}</div>
+      <div class="stat-label md-typescale-label-medium">Registered patients</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">
+      <span class="material-symbols-rounded">event</span>
+    </div>
+    <div>
+      <div class="stat-value md-typescale-headline-small">{{ stats.appointments_today }}</div>
+      <div class="stat-label md-typescale-label-medium">Appointments today</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">
+      <span class="material-symbols-rounded">stethoscope</span>
+    </div>
+    <div>
+      <div class="stat-value md-typescale-headline-small">{{ stats.active_doctors }}</div>
+      <div class="stat-label md-typescale-label-medium">Active doctors</div>
+    </div>
+  </div>
+</section>
+
+<section class="dashboard-section">
+  <h2 class="dashboard-section-title md-typescale-title-medium">Today's appointments</h2>
+  {% if todays_appointments %}
+    {% for appointment in todays_appointments %}
+      <div class="appointment-row">
+        <div>
+          <div class="md-typescale-body-large">{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</div>
+          <div class="md-typescale-body-small">Dr. {{ appointment.doctor.name }} &middot; {{ appointment.time|time:"g:i A" }}</div>
+        </div>
+        <span class="md-typescale-label-medium">{{ appointment.status|title }}</span>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-state md-typescale-body-medium">No appointments scheduled for today.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="app-shell">
+  {% include "components/aside.html" %}
+  {% include "components/header.html" %}
+  <main class="app-main">
+    {% block inner_content %}{% endblock %}
+    {% include "components/footer.html" %}
+  </main>
+</div>
+{% endblock %}
