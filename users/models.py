@@ -4,8 +4,9 @@ from django.contrib.auth.models import User
 
 class Doctor(models.Model):
     class Role(models.TextChoices):
-        STAFF = "staff", "Staff"
-        ADMIN = "admin", "Admin"
+        ADMINISTRATOR = "administrator", "Administrator"
+        DOCTOR = "doctor", "Doctor"
+        RECEPTIONIST = "receptionist", "Receptionist"
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -15,7 +16,7 @@ class Doctor(models.Model):
     role = models.CharField(
         max_length=20,
         choices=Role.choices,
-        default=Role.STAFF
+        default=Role.DOCTOR
     )
     is_active = models.BooleanField(default=True)
     name = models.CharField(max_length=50)

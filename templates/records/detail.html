@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}Medical record details{% endblock %}
+
+{% block inner_content %}
+<style>
+  .detail-card { max-width: 680px; background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: 12px; padding: 24px; }
+  .detail-row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+  .actions { display: flex; gap: 12px; margin-top: 24px; }
+</style>
+<h1 class="md-typescale-headline-medium">Medical record details</h1>
+<section class="detail-card">
+  <div class="detail-row"><strong>Patient</strong><span>{{ record.patient.first_name }} {{ record.patient.last_name }}</span></div>
+  <div class="detail-row"><strong>Doctor</strong><span>Dr. {{ record.doctor.name }}</span></div>
+  <div class="detail-row"><strong>Visit date</strong><span>{{ record.visit_date|date:"l, M d, Y" }}</span></div>
+  <div class="detail-row"><strong>Diagnosis</strong><span>{{ record.diagnoses }}</span></div>
+  <div class="detail-row"><strong>Treatment</strong><span>{{ record.treatment }}</span></div>
+  <div class="actions"><a href="{% url 'records:update' record.pk %}"><md-filled-button>Edit</md-filled-button></a><a href="{% url 'records:delete' record.pk %}"><md-text-button>Delete</md-text-button></a><a href="{% url 'records:list' %}"><md-text-button>Back to list</md-text-button></a></div>
+</section>
+{% endblock %}

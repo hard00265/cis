@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}Permission Denied - CIS{% endblock %}
+
+{% block inner_content %}
+<div style="max-width: 600px; margin: 4rem auto; text-align: center; padding: 2rem; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+  <div style="font-size: 48px; color: #b3261e; margin-bottom: 1rem;">
+    <span class="material-symbols-rounded" style="font-size: 64px;">gpp_bad</span>
+  </div>
+  <h1 style="font-size: 1.75rem; margin-bottom: 0.5rem; color: #1d1b20;">Access Denied</h1>
+  <p style="color: #49454f; font-size: 1rem; margin-bottom: 2rem;">
+    You do not have permission to access this module or perform this action. If you believe this is an error, please contact your System Administrator.
+  </p>
+  <div>
+    <a href="{% url 'dashboard' %}" style="display: inline-block; padding: 10px 24px; background-color: #6E1F21; color: white; border-radius: 20px; text-decoration: none; font-weight: 500;">
+      Return to Dashboard
+    </a>
+  </div>
+</div>
+{% endblock %}

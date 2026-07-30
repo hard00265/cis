@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Payments{% endblock %}
+
+{% block inner_content %}
+<style>
+  .page-heading, .filter-bar, .pagination { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .page-heading { justify-content: space-between; margin-bottom: 24px; } .filter-bar { margin-bottom: 20px; }
+  .table-container, .filter-bar { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: 12px; padding: 16px; }
+  .payment-table { width: 100%; border-collapse: collapse; } .payment-table th, .payment-table td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+  .pagination { justify-content: center; margin-top: 20px; }
+</style>
+<div class="page-heading"><div><h1 class="md-typescale-headline-medium">Payments</h1><p class="md-typescale-body-medium">Record and manage patient payments.</p></div><a href="{% url 'payments:create' %}"><md-filled-button><span slot="icon" class="material-symbols-rounded">add</span>Record payment</md-filled-button></a></div>
+<form method="get" class="filter-bar">
+  <md-outlined-text-field name="q" label="Patient or reference" value="{{ query }}" type="search"></md-outlined-text-field>
+  <select name="method" aria-label="Filter by payment method"><option value="">All methods</option>{% for value, label in methods %}<option value="{{ value }}" {% if selected_method == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <input type="date" name="payment_date" value="{{ selected_date }}" aria-label="Filter by payment date">
+  <select name="status" aria-label="Filter by payment status"><option value="">All statuses</option>{% for value, label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <md-filled-button type="submit">Filter</md-filled-button><a href="{% url 'payments:list' %}"><md-text-button type="button">Clear</md-text-button></a>
+</form>
+<div class="table-container"><table class="payment-table"><thead><tr><th>Reference</th><th>Patient</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  {% for payment in payments %}<tr><td>{{ payment.reference_number }}</td><td>{{ payment.patient.first_name }} {{ payment.patient.last_name }}</td><td>{{ payment.bill_cost|floatformat:2 }}</td><td>{{ payment.get_method_display }}</td><td>{{ payment.payment_date|date:"M d, Y" }}</td><td>{{ payment.get_status_display }}</td><td><a href="{% url 'payments:detail' payment.pk %}"><md-text-button>View</md-text-button></a></td></tr>{% empty %}<tr><td colspan="7" class="empty-state">No payments match your filters.</td></tr>{% endfor %}
+</tbody></table></div>
+{% if page_obj.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Payment pages">{% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&method={{ selected_method|urlencode }}&payment_date={{ selected_date|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.previous_page_number }}"><md-text-button>Previous</md-text-button></a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&method={{ selected_method|urlencode }}&payment_date={{ selected_date|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.next_page_number }}"><md-text-button>Next</md-text-button></a>{% endif %}</nav>{% endif %}
+{% endblock %}

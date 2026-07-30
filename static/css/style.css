@@ -1,3 +1,7 @@
+.button {
+  padding: revert;
+}
+
 /* ---------------------------------------------------------------- */
 /* Base reset                                                        */
 /* ---------------------------------------------------------------- */
@@ -318,3 +322,48 @@ a {
 .auth-field md-outlined-text-field {
   width: 100%;
 }
+
+/* ---------------------------------------------------------------- */
+/* CTA & Action Buttons                                              */
+/* ---------------------------------------------------------------- */
+.btn-primary, .cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background-color: #6E1F21;
+  color: #ffffff !important;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 20px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover, .cta-button:hover {
+  background-color: #541719;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background-color: #f3edf7;
+  color: #1d1b20;
+  font-weight: 500;
+  font-size: 13px;
+  border-radius: 20px;
+  border: 1px solid #79747e;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+md-filled-button, md-filled-tonal-button, md-outlined-button {
+  display: inline-flex;
+}
+

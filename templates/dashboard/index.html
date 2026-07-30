@@ -25,8 +25,38 @@
       <span class="material-symbols-rounded">event</span>
     </div>
     <div>
+      <div class="stat-value md-typescale-headline-small">{{ stats.appointments }}</div>
+      <div class="stat-label md-typescale-label-medium">Total appointments</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">
+      <span class="material-symbols-rounded">today</span>
+    </div>
+    <div>
       <div class="stat-value md-typescale-headline-small">{{ stats.appointments_today }}</div>
-      <div class="stat-label md-typescale-label-medium">Appointments today</div>
+      <div class="stat-label md-typescale-label-medium">Today's appointments</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">
+      <span class="material-symbols-rounded">pending_actions</span>
+    </div>
+    <div>
+      <div class="stat-value md-typescale-headline-small">{{ stats.pending_appointments }}</div>
+      <div class="stat-label md-typescale-label-medium">Pending appointments</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">
+      <span class="material-symbols-rounded">task_alt</span>
+    </div>
+    <div>
+      <div class="stat-value md-typescale-headline-small">{{ stats.completed_appointments }}</div>
+      <div class="stat-label md-typescale-label-medium">Completed appointments</div>
     </div>
   </div>
 
@@ -39,7 +69,50 @@
       <div class="stat-label md-typescale-label-medium">Active doctors</div>
     </div>
   </div>
+
+  {% if permissions.view_payments %}
+  <div class="stat-card">
+    <div class="stat-icon"><span class="material-symbols-rounded">payments</span></div>
+    <div><div class="stat-value md-typescale-headline-small">{{ stats.payments }}</div><div class="stat-label md-typescale-label-medium">Total payments</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><span class="material-symbols-rounded">today</span></div>
+    <div><div class="stat-value md-typescale-headline-small">{{ stats.payments_today }}</div><div class="stat-label md-typescale-label-medium">Today's payments</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><span class="material-symbols-rounded">account_balance_wallet</span></div>
+    <div><div class="stat-value md-typescale-headline-small">{{ stats.revenue|floatformat:2 }}</div><div class="stat-label md-typescale-label-medium">Total revenue</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><span class="material-symbols-rounded">currency_exchange</span></div>
+    <div><div class="stat-value md-typescale-headline-small">{{ stats.revenue_today|floatformat:2 }}</div><div class="stat-label md-typescale-label-medium">Revenue today</div></div>
+  </div>
+  {% endif %}
+  {% if permissions.view_medical_records %}
+  <div class="stat-card">
+    <div class="stat-icon"><span class="material-symbols-rounded">medical_information</span></div>
+    <div><div class="stat-value md-typescale-headline-small">{{ stats.records }}</div><div class="stat-label md-typescale-label-medium">Total medical records</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon"><span class="material-symbols-rounded">note_add</span></div>
+    <div><div class="stat-value md-typescale-headline-small">{{ stats.records_today }}</div><div class="stat-label md-typescale-label-medium">Records created today</div></div>
+  </div>
+  {% endif %}
 </section>
+
+{% if permissions.view_medical_records %}
+<section class="dashboard-section">
+  <h2 class="dashboard-section-title md-typescale-title-medium">Recent medical records</h2>
+  {% for record in recent_records %}
+    <div class="appointment-row">
+      <div><div class="md-typescale-body-large">{{ record.patient.first_name }} {{ record.patient.last_name }}</div><div class="md-typescale-body-small">Dr. {{ record.doctor.name }} &middot; {{ record.diagnoses }}</div></div>
+      <span class="md-typescale-label-medium">{{ record.visit_date|date:"M d, Y" }}</span>
+    </div>
+  {% empty %}
+    <p class="empty-state md-typescale-body-medium">No medical records have been created.</p>
+  {% endfor %}
+</section>
+{% endif %}
 
 <section class="dashboard-section">
   <h2 class="dashboard-section-title md-typescale-title-medium">Today's appointments</h2>
@@ -57,4 +130,19 @@
     <p class="empty-state md-typescale-body-medium">No appointments scheduled for today.</p>
   {% endif %}
 </section>
+
+{% if permissions.view_payments %}
+<section class="dashboard-section">
+  <h2 class="dashboard-section-title md-typescale-title-medium">Recent payments</h2>
+  {% for payment in recent_payments %}
+    <div class="appointment-row">
+      <div><div class="md-typescale-body-large">{{ payment.patient.first_name }} {{ payment.patient.last_name }}</div><div class="md-typescale-body-small">{{ payment.reference_number }} &middot; {{ payment.payment_date|date:"M d, Y" }}</div></div>
+      <span class="md-typescale-label-medium">{{ payment.bill_cost|floatformat:2 }}</span>
+    </div>
+  {% empty %}
+    <p class="empty-state md-typescale-body-medium">No payments have been recorded.</p>
+  {% endfor %}
+</section>
+{% endif %}
 {% endblock %}
+

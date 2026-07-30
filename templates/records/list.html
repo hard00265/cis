@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}Medical records{% endblock %}
+
+{% block inner_content %}
+<style>
+  .page-heading, .filter-bar, .pagination { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }.page-heading { justify-content: space-between; margin-bottom: 24px; }.filter-bar { margin-bottom: 20px; }
+  .table-container, .filter-bar { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: 12px; padding: 16px; }.record-table { width: 100%; border-collapse: collapse; }.record-table th, .record-table td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--md-sys-color-outline-variant); }.pagination { justify-content: center; margin-top: 20px; }
+</style>
+<div class="page-heading"><div><h1 class="md-typescale-headline-medium">Medical records</h1><p class="md-typescale-body-medium">Manage patient diagnoses and treatment records.</p></div><a href="{% url 'records:create' %}"><md-filled-button><span slot="icon" class="material-symbols-rounded">add</span>Create record</md-filled-button></a></div>
+<form method="get" class="filter-bar">
+  <md-outlined-text-field name="q" label="Patient, doctor, or diagnosis" value="{{ query }}" type="search"></md-outlined-text-field>
+  <input type="date" name="visit_date" value="{{ selected_visit_date }}" aria-label="Filter by visit date">
+  <select name="doctor" aria-label="Filter by doctor"><option value="">All doctors</option>{% for doctor in doctors %}<option value="{{ doctor.pk }}" {% if selected_doctor == doctor.pk|stringformat:"s" %}selected{% endif %}>Dr. {{ doctor.name }}</option>{% endfor %}</select>
+  <select name="diagnosis" aria-label="Filter by diagnosis"><option value="">All diagnoses</option>{% for diagnosis in diagnoses %}<option value="{{ diagnosis }}" {% if selected_diagnosis == diagnosis %}selected{% endif %}>{{ diagnosis }}</option>{% endfor %}</select>
+  <md-filled-button type="submit">Filter</md-filled-button><a href="{% url 'records:list' %}"><md-text-button type="button">Clear</md-text-button></a>
+</form>
+<div class="table-container"><table class="record-table"><thead><tr><th>Patient</th><th>Doctor</th><th>Visit date</th><th>Diagnosis</th><th>Actions</th></tr></thead><tbody>
+  {% for record in records %}<tr><td>{{ record.patient.first_name }} {{ record.patient.last_name }}</td><td>Dr. {{ record.doctor.name }}</td><td>{{ record.visit_date|date:"M d, Y" }}</td><td>{{ record.diagnoses }}</td><td><a href="{% url 'records:detail' record.pk %}"><md-text-button>View</md-text-button></a></td></tr>{% empty %}<tr><td colspan="5" class="empty-state">No medical records match your filters.</td></tr>{% endfor %}
+</tbody></table></div>
+{% if page_obj.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Medical record pages">{% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&visit_date={{ selected_visit_date|urlencode }}&doctor={{ selected_doctor|urlencode }}&diagnosis={{ selected_diagnosis|urlencode }}&page={{ page_obj.previous_page_number }}"><md-text-button>Previous</md-text-button></a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&visit_date={{ selected_visit_date|urlencode }}&doctor={{ selected_doctor|urlencode }}&diagnosis={{ selected_diagnosis|urlencode }}&page={{ page_obj.next_page_number }}"><md-text-button>Next</md-text-button></a>{% endif %}</nav>{% endif %}
+{% endblock %}

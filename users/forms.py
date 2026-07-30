@@ -29,10 +29,62 @@ class DoctorSignupForm(UserCreationForm):
         return user
 
 class LoginForm(AuthenticationForm):
-    def __init__(self, request = ..., *args, **kwargs):
+    def __init__(self, request=..., *args, **kwargs):
         super().__init__(request, *args, **kwargs)
 
         for field in self.fields.values():
             if field.widget.attrs.get("name") == "password":
                 field.widget.attrs.update({"type": "password"})
+
+
+class UserAdminCreateForm(UserCreationForm):
+    email = forms.EmailField(required=True)
+    first_name = forms.CharField(max_length=30, required=False)
+    last_name = forms.CharField(max_length=30, required=False)
+    role = forms.ChoiceField(choices=Doctor.Role.choices, initial=Doctor.Role.RECEPTIONIST)
+
+
+    class Meta:
+        model = User
+        fields = ["username", "email", "first_name", "last_name"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({"class": "form-control"})
+
+    def save(self, commit=True):
+        user = super().save(commit=commit)
+        role = self.cleaned_data.get("role")
+        profile = getattr(user, "doctor_profile", None)
+        if profile:
+            profile.role = role
+            profile.name = f"{user.first_name} {user.last_name}".strip() or user.username
+            profile.save()
+        return user
+
+
+class UserAdminChangeForm(forms.ModelForm):
+    role = forms.ChoiceField(choices=Doctor.Role.choices)
+
+    class Meta:
+        model = User
+        fields = ["username", "email", "first_name", "last_name", "is_active"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and hasattr(self.instance, "doctor_profile"):
+            self.fields["role"].initial = self.instance.doctor_profile.role
+        for field in self.fields.values():
+            field.widget.attrs.update({"class": "form-control"})
+
+    def save(self, commit=True):
+        user = super().save(commit=commit)
+        role = self.cleaned_data.get("role")
+        profile = getattr(user, "doctor_profile", None)
+        if profile:
+            profile.role = role
+            profile.name = f"{user.first_name} {user.last_name}".strip() or user.username
+            profile.save()
+        return user
 

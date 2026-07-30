@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}Appointments{% endblock %}
+
+{% block inner_content %}
+<style>
+  .page-heading, .filter-bar, .form-actions, .pagination { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .page-heading { justify-content: space-between; margin-bottom: 24px; }
+  .filter-bar { margin-bottom: 20px; }
+  .table-container, .filter-bar { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: 12px; padding: 16px; }
+  .appointment-table { width: 100%; border-collapse: collapse; }
+  .appointment-table th, .appointment-table td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+  .status { text-transform: capitalize; }
+  .pagination { justify-content: center; margin-top: 20px; }
+</style>
+
+<div class="page-heading">
+  <div><h1 class="md-typescale-headline-medium">Appointments</h1><p class="md-typescale-body-medium">Manage scheduled patient visits.</p></div>
+  <a href="{% url 'appointments:create' %}"><md-filled-button><span slot="icon" class="material-symbols-rounded">add</span>Schedule appointment</md-filled-button></a>
+</div>
+
+<form method="get" class="filter-bar">
+  <md-outlined-text-field name="q" label="Patient name" value="{{ query }}" type="search"></md-outlined-text-field>
+  <select name="status" aria-label="Filter by status">
+    <option value="">All statuses</option>
+    {% for status in statuses %}<option value="{{ status }}" {% if selected_status == status %}selected{% endif %}>{{ status|title }}</option>{% endfor %}
+  </select>
+  <select name="doctor" aria-label="Filter by doctor">
+    <option value="">All doctors</option>
+    {% for doctor in doctors %}<option value="{{ doctor.pk }}" {% if selected_doctor == doctor.pk|stringformat:"s" %}selected{% endif %}>Dr. {{ doctor.name }}</option>{% endfor %}
+  </select>
+  <md-filled-button type="submit">Filter</md-filled-button>
+  <a href="{% url 'appointments:list' %}"><md-text-button type="button">Clear</md-text-button></a>
+</form>
+
+<div class="table-container">
+  <table class="appointment-table">
+    <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for appointment in appointments %}
+      <tr>
+        <td>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</td>
+        <td>Dr. {{ appointment.doctor.name }}</td>
+        <td>{{ appointment.date|date:"M d, Y" }}</td>
+        <td>{{ appointment.time|time:"g:i A" }}</td>
+        <td><span class="status">{{ appointment.status }}</span></td>
+        <td><a href="{% url 'appointments:detail' appointment.pk %}"><md-text-button>View</md-text-button></a></td>
+      </tr>
+      {% empty %}<tr><td colspan="6" class="empty-state">No appointments match your filters.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Appointment pages">
+  {% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&status={{ selected_status|urlencode }}&doctor={{ selected_doctor|urlencode }}&page={{ page_obj.previous_page_number }}"><md-text-button>Previous</md-text-button></a>{% endif %}
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&status={{ selected_status|urlencode }}&doctor={{ selected_doctor|urlencode }}&page={{ page_obj.next_page_number }}"><md-text-button>Next</md-text-button></a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

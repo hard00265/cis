@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Patient details{% endblock %}
+
+{% block inner_content %}
+<style>
+  .detail-card, .patient-section { max-width: 900px; background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .detail-row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }.actions { display: flex; gap: 12px; margin-top: 24px; }.record-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }.record-row:last-child { border-bottom: none; }
+</style>
+<h1 class="md-typescale-headline-medium">Patient details</h1>
+<section class="detail-card">
+  <div class="detail-row"><strong>Patient</strong><span>{{ patient.first_name }} {{ patient.last_name }}</span></div><div class="detail-row"><strong>Date of birth</strong><span>{{ patient.dob|date:"M d, Y" }}</span></div><div class="detail-row"><strong>Gender</strong><span>{{ patient.get_gender_display }}</span></div><div class="detail-row"><strong>Address</strong><span>{{ patient.address }}</span></div>
+  <div class="actions">
+    {% if permissions.manage_patients %}<a href="{% url 'patient_update' patient.pk %}"><md-filled-button>Edit</md-filled-button></a>{% endif %}
+    <a href="{% url 'patients' %}"><md-text-button>Back to list</md-text-button></a>
+  </div>
+</section>
+{% if permissions.view_medical_records %}
+<section class="patient-section"><h2 class="md-typescale-title-large">Medical records</h2>{% for record in records %}<div class="record-row"><div><div>{{ record.diagnoses }}</div><div class="md-typescale-body-small">Dr. {{ record.doctor.name }} &middot; {{ record.visit_date|date:"M d, Y" }}</div></div><a href="{% url 'records:detail' record.pk %}"><md-text-button>View</md-text-button></a></div>{% empty %}<p class="empty-state">No medical records have been created for this patient.</p>{% endfor %}</section>
+{% endif %}
+<section class="patient-section"><h2 class="md-typescale-title-large">Recent appointments</h2>{% for appointment in appointments %}<div class="record-row"><div><div>Dr. {{ appointment.doctor.name }}</div><div class="md-typescale-body-small">{{ appointment.date|date:"M d, Y" }} &middot; {{ appointment.time|time:"g:i A" }} &middot; {{ appointment.status|title }}</div></div><a href="{% url 'appointments:detail' appointment.pk %}"><md-text-button>View</md-text-button></a></div>{% empty %}<p class="empty-state">No appointments have been scheduled for this patient.</p>{% endfor %}</section>
+
+{% endblock %}

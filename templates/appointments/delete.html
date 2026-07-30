@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}Delete appointment{% endblock %}
+
+{% block inner_content %}
+<style>.delete-card { max-width: 600px; background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-error); border-radius: 12px; padding: 24px; } .actions { display: flex; gap: 12px; margin-top: 24px; }</style>
+<section class="delete-card">
+  <h1 class="md-typescale-headline-medium">Delete appointment?</h1>
+  <p>Delete the appointment for <strong>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</strong> with Dr. {{ appointment.doctor.name }} on {{ appointment.date|date:"M d, Y" }} at {{ appointment.time|time:"g:i A" }}?</p>
+  <p>This action cannot be undone.</p>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <a href="{% url 'appointments:detail' appointment.pk %}"><md-text-button type="button">Cancel</md-text-button></a>
+    <md-filled-button type="submit">Delete appointment</md-filled-button>
+  </form>
+</section>
+{% endblock %}

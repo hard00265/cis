@@ -1,29 +1,47 @@
 <aside class="sidebar">
   <div class="sidebar-header">Clinical Information System</div>
   <md-list>
-    <md-list-item
-      type="link"
-      href="{% url 'dashboard' %}"
-      {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}
-    >
-      <span slot="start" class="material-symbols-rounded">dashboard</span>
-      <div slot="headline">Dashboard</div>
+    {% if permissions.view_dashboard %}
+    <md-list-item type="link" href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>
+      <span slot="start" class="material-symbols-rounded">dashboard</span><div slot="headline">Dashboard</div>
     </md-list-item>
-    <md-list-item
-      type="link"
-      href="{% url 'patients' %}"
-      {% if request.resolver_match.url_name == 'patients' %}aria-current="page"{% endif %}
-    >
-      <span slot="start" class="material-symbols-rounded">patient_list</span>
-      <div slot="headline">Patients</div>
+    {% endif %}
+    {% if permissions.view_patients %}
+    <md-list-item type="link" href="{% url 'patients' %}" {% if request.resolver_match.url_name == 'patients' %}aria-current="page"{% endif %}>
+      <span slot="start" class="material-symbols-rounded">patient_list</span><div slot="headline">Patients</div>
     </md-list-item>
-    <md-list-item
-      type="link"
-      href="{% url 'patients' %}"
-      {% if request.resolver_match.url_name == 'patients' %}aria-current="page"{% endif %}
-    >
-      <span slot="start" class="material-symbols-rounded">event</span>
-      <div slot="headline">Appointment</div>
+    {% endif %}
+    {% if permissions.view_appointments %}
+    <md-list-item type="link" href="{% url 'appointments:list' %}" {% if request.resolver_match.namespace == 'appointments' %}aria-current="page"{% endif %}>
+      <span slot="start" class="material-symbols-rounded">event</span><div slot="headline">Appointments</div>
     </md-list-item>
+    {% endif %}
+    {% if permissions.view_medical_records %}
+    <md-list-item type="link" href="{% url 'records:list' %}" {% if request.resolver_match.namespace == 'records' %}aria-current="page"{% endif %}>
+      <span slot="start" class="material-symbols-rounded">medical_information</span><div slot="headline">Medical Records</div>
+    </md-list-item>
+    {% endif %}
+    {% if permissions.view_payments %}
+    <md-list-item type="link" href="{% url 'payments:list' %}" {% if request.resolver_match.namespace == 'payments' %}aria-current="page"{% endif %}>
+      <span slot="start" class="material-symbols-rounded">payments</span><div slot="headline">Payments</div>
+    </md-list-item>
+    {% endif %}
+    {% if permissions.view_reports %}
+    <md-list-item type="link" href="{% url 'reports:index' %}" {% if request.resolver_match.namespace == 'reports' %}aria-current="page"{% endif %}>
+      <span slot="start" class="material-symbols-rounded">assessment</span><div slot="headline">Reports</div>
+    </md-list-item>
+    {% endif %}
+    {% if permissions.manage_users %}
+    <md-list-item type="link" href="{% url 'user_list' %}" {% if request.resolver_match.url_name == 'user_list' %}aria-current="page"{% endif %}>
+      <span slot="start" class="material-symbols-rounded">manage_accounts</span><div slot="headline">Users</div>
+    </md-list-item>
+    {% endif %}
+
+    {% if permissions.access_settings %}
+    <md-list-item type="link" href="/admin/" {% if request.path == '/admin/' %}aria-current="page"{% endif %}>
+      <span slot="start" class="material-symbols-rounded">settings</span><div slot="headline">Settings</div>
+    </md-list-item>
+    {% endif %}
   </md-list>
 </aside>
+

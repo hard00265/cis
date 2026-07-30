@@ -1,0 +1,29 @@
+<aside class="sidebar">
+  <div class="sidebar-header">Clinical Information System</div>
+  <md-list>
+    <md-list-item
+      type="link"
+      href="{% url 'dashboard' %}"
+      {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}
+    >
+      <span slot="start" class="material-symbols-rounded">dashboard</span>
+      <div slot="headline">Dashboard</div>
+    </md-list-item>
+    <md-list-item
+      type="link"
+      href="{% url 'patients' %}"
+      {% if request.resolver_match.url_name == 'patients' %}aria-current="page"{% endif %}
+    >
+      <span slot="start" class="material-symbols-rounded">patient_list</span>
+      <div slot="headline">Patients</div>
+    </md-list-item>
+    <md-list-item
+      type="link"
+      href="{% url 'patients' %}"
+      {% if request.resolver_match.url_name == 'patients' %}aria-current="page"{% endif %}
+    >
+      <span slot="start" class="material-symbols-rounded">event</span>
+      <div slot="headline">Appointment</div>
+    </md-list-item>
+  </md-list>
+</aside>

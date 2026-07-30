@@ -29,3 +29,6 @@ class Patient(models.Model):
             
         # Ensure 'return' is present here
         return cls.objects.filter(first_name__icontains=query)
+
+    def __str__(self):
+        return f"{self.first_name} {self.last_name}"

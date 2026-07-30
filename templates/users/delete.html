@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+
+{% block title %}Delete User - CIS{% endblock %}
+
+{% block inner_content %}
+<div style="max-width: 500px; margin: 3rem auto; background: white; border: 1px solid #79747e; border-radius: 12px; padding: 32px; text-align: center;">
+    <div style="color: #b3261e; margin-bottom: 16px;">
+        <span class="material-symbols-rounded" style="font-size: 56px;">warning</span>
+    </div>
+    <h1 style="font-size: 22px; margin-bottom: 12px; color: #1d1b20;">Delete User Account?</h1>
+    <p style="color: #49454f; font-size: 15px; margin-bottom: 24px;">
+        Are you sure you want to delete user <strong>{{ target_user.username }}</strong>? This action cannot be undone.
+    </p>
+
+    <form method="post" style="display: flex; gap: 16px; justify-content: center;">
+        {% csrf_token %}
+        <a href="{% url 'user_list' %}" style="text-decoration: none;">
+            <md-outlined-button type="button">Cancel</md-outlined-button>
+        </a>
+        <button type="submit" style="padding: 10px 24px; background-color: #b3261e; color: white; border: none; border-radius: 20px; font-weight: 500; cursor: pointer;">
+            Confirm Delete
+        </button>
+    </form>
+</div>
+{% endblock %}

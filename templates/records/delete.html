@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block title %}Delete medical record{% endblock %}
+
+{% block inner_content %}
+<style>.delete-card { max-width: 600px; background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-error); border-radius: 12px; padding: 24px; } .actions { display: flex; gap: 12px; margin-top: 24px; }</style>
+<section class="delete-card">
+  <h1 class="md-typescale-headline-medium">Delete medical record?</h1>
+  <p>Delete the record for <strong>{{ record.patient.first_name }} {{ record.patient.last_name }}</strong> from {{ record.visit_date|date:"M d, Y" }}?</p><p>This action cannot be undone.</p>
+  <form method="post" class="actions">{% csrf_token %}<a href="{% url 'records:detail' record.pk %}"><md-text-button type="button">Cancel</md-text-button></a><md-filled-button type="submit">Delete record</md-filled-button></form>
+</section>
+{% endblock %}

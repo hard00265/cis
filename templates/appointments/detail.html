@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Appointment details{% endblock %}
+
+{% block inner_content %}
+<style>
+  .detail-card { max-width: 680px; background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: 12px; padding: 24px; }
+  .detail-row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+  .actions { display: flex; gap: 12px; margin-top: 24px; }
+</style>
+<h1 class="md-typescale-headline-medium">Appointment details</h1>
+<section class="detail-card">
+  <div class="detail-row"><strong>Patient</strong><span>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</span></div>
+  <div class="detail-row"><strong>Doctor</strong><span>Dr. {{ appointment.doctor.name }}</span></div>
+  <div class="detail-row"><strong>Date</strong><span>{{ appointment.date|date:"l, M d, Y" }}</span></div>
+  <div class="detail-row"><strong>Time</strong><span>{{ appointment.time|time:"g:i A" }}</span></div>
+  <div class="detail-row"><strong>Status</strong><span>{{ appointment.status|title }}</span></div>
+  <div class="actions">
+    <a href="{% url 'appointments:update' appointment.pk %}"><md-filled-button>Edit</md-filled-button></a>
+    <a href="{% url 'appointments:delete' appointment.pk %}"><md-text-button>Delete</md-text-button></a>
+    <a href="{% url 'appointments:list' %}"><md-text-button>Back to list</md-text-button></a>
+  </div>
+</section>
+{% endblock %}

@@ -1,15 +1,18 @@
 from functools import wraps
-from django.contrib import messages
 from django.shortcuts import render, redirect
 
-def doctor_role_required(*roles):
+from .permissions import get_user_role
+
+
+def role_required(*roles):
     def decorator(view_func):
         @wraps(view_func)
-        def _wraped(request, *args, **kwargs):
-            doctor = getattr(request.user, "doctor_profile", None)
-            if not request.user_is_authenticated or doctor is None or doctor.role not in roles:
-                messages.error(request, "You don't have permissions to access this page.")
-                return redirect("dashboard")
+        def _wrapped(request, *args, **kwargs):
+            if not request.user.is_authenticated:
+                return redirect("login")
+            if get_user_role(request.user) not in roles:
+                return render(request, "403.html", status=403)
             return view_func(request, *args, **kwargs)
-        return _wraped
+        return _wrapped
     return decorator
+

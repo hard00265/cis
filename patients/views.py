@@ -1,14 +1,16 @@
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
 from appointment.models import Appointment
+from record.models import Record
+from users.decorators import role_required
+from users.permissions import ADMINISTRATOR, DOCTOR, RECEPTIONIST
 
 from .forms import PatientForm
 from .models import Patient
 
 
-@login_required
+@role_required(ADMINISTRATOR, DOCTOR, RECEPTIONIST)
 def patient_list(request):
     query = request.GET.get("q", "")
     patients = Patient.search(query)
@@ -18,7 +20,7 @@ def patient_list(request):
     })
 
 
-@login_required
+@role_required(ADMINISTRATOR, DOCTOR, RECEPTIONIST)
 def patient_detail(request, pk):
     patient = get_object_or_404(Patient, pk=pk)
     appointments = (
@@ -26,13 +28,19 @@ def patient_detail(request, pk):
         .select_related("doctor")
         .order_by("-date", "-time")[:10]
     )
+    records = (
+        Record.objects.filter(patient=patient)
+        .select_related("doctor")
+        .order_by("-visit_date", "-pk")
+    )
     return render(request, "patients/detail.html", {
         "patient": patient,
         "appointments": appointments,
+        "records": records,
     })
 
 
-@login_required
+@role_required(ADMINISTRATOR, RECEPTIONIST)
 def patient_create(request):
     if request.method == "POST":
         form = PatientForm(request.POST)
@@ -49,7 +57,7 @@ def patient_create(request):
     })
 
 
-@login_required
+@role_required(ADMINISTRATOR, RECEPTIONIST)
 def patient_update(request, pk):
     patient = get_object_or_404(Patient, pk=pk)
     if request.method == "POST":
@@ -65,3 +73,13 @@ def patient_update(request, pk):
         "title": "Edit patient",
         "patient": patient,
     })
+
+
+@role_required(ADMINISTRATOR, RECEPTIONIST)
+def patient_delete(request, pk):
+    patient = get_object_or_404(Patient, pk=pk)
+    if request.method == "POST":
+        patient.delete()
+        messages.success(request, f"{patient.full_name} was deleted.")
+        return redirect("patients:patients")
+    return render(request, "patients/delete.html", {"patient": patient})

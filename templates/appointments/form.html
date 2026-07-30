@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block inner_content %}
+<style>
+  .appointment-form { max-width: 680px; background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline); border-radius: 12px; padding: 24px; }
+  .field { margin-bottom: 18px; } .field label { display: block; margin-bottom: 6px; } .field input, .field select { width: 100%; box-sizing: border-box; padding: 12px; }
+  .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+</style>
+<h1 class="md-typescale-headline-medium">{{ title }}</h1>
+<form method="post" class="appointment-form">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <div class="form-actions">
+    {% if appointment %}<a href="{% url 'appointments:detail' appointment.pk %}">{% else %}<a href="{% url 'appointments:list' %}">{% endif %}<md-text-button type="button">Cancel</md-text-button></a>
+    <md-filled-button type="submit">Save appointment</md-filled-button>
+  </div>
+</form>
+{% endblock %}

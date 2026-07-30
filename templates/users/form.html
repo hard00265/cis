@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ title }} - CIS{% endblock %}
+
+{% block inner_content %}
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: var(--md-sys-color-surface);
+        border: 1px solid var(--md-sys-color-outline);
+        border-radius: 12px;
+        padding: 32px;
+    }
+    .form-group {
+        margin-bottom: 20px;
+    }
+    .form-group label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: #1d1b20;
+    }
+    .form-group input, .form-group select {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #79747e;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    .error-list {
+        color: #b3261e;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 32px;
+        justify-content: flex-end;
+    }
+</style>
+
+<div class="form-container">
+    <h1 style="font-size: 24px; font-weight: 500; margin-top: 0; margin-bottom: 24px; color: #1d1b20;">{{ title }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <div class="error-list">
+                {% for error in field.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <a href="{% url 'user_list' %}" style="text-decoration: none;">
+                <md-text-button type="button">Cancel</md-text-button>
+            </a>
+            <button type="submit" style="padding: 10px 24px; background-color: #6E1F21; color: white; border: none; border-radius: 20px; font-weight: 500; cursor: pointer;">
+                Save User
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

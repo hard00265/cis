@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}Reports - CIS{% endblock %}
+
+{% block inner_content %}
+<div class="page-header" style="margin-bottom: 2rem;">
+  <h1 style="font-size: 1.75rem; font-weight: 500; color: #1d1b20;">System Reports</h1>
+  <p style="color: #49454f;">Summary overview of system records and metrics.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+  <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+      <span style="font-weight: 500; color: #49454f;">Medical Records</span>
+      <span class="material-symbols-rounded" style="color: #6E1F21;">medical_information</span>
+    </div>
+    <div style="font-size: 2rem; font-weight: 700; color: #1d1b20;">{{ records_count }}</div>
+    <p style="color: #605d64; font-size: 0.875rem; margin-top: 0.25rem;">Total diagnostic records logged</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+      <span style="font-weight: 500; color: #49454f;">Appointments</span>
+      <span class="material-symbols-rounded" style="color: #6E1F21;">event</span>
+    </div>
+    <div style="font-size: 2rem; font-weight: 700; color: #1d1b20;">{{ appointments_count }}</div>
+    <p style="color: #605d64; font-size: 0.875rem; margin-top: 0.25rem;">Total appointments scheduled</p>
+  </div>
+
+  {% if permissions.is_administrator %}
+  <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+      <span style="font-weight: 500; color: #49454f;">Financial Payments</span>
+      <span class="material-symbols-rounded" style="color: #6E1F21;">payments</span>
+    </div>
+    <div style="font-size: 2rem; font-weight: 700; color: #1d1b20;">{{ payments_count }}</div>
+    <p style="color: #605d64; font-size: 0.875rem; margin-top: 0.25rem;">Total financial transactions</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

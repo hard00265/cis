@@ -1,0 +1,145 @@
+{% extends 'layout.html' %}
+
+{% block title %}User Management - CIS{% endblock %}
+
+{% block inner_content %}
+<style>
+    .header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    .m3-table-container {
+        background-color: var(--md-sys-color-surface);
+        border: 1px solid var(--md-sys-color-outline);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .m3-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+    .m3-table th {
+        background-color: var(--md-sys-color-surface-variant);
+        color: var(--md-sys-color-on-surface-variant);
+        font-weight: 500;
+        padding: 16px;
+        font-size: 14px;
+    }
+    .m3-table td {
+        padding: 16px;
+        color: var(--md-sys-color-on-surface);
+        border-top: 1px solid var(--md-sys-color-outline-variant, #CAC4D0);
+    }
+    .m3-table tr:hover {
+        background-color: rgba(110, 31, 33, 0.04);
+    }
+    .role-badge {
+        padding: 4px 12px;
+        border-radius: 16px;
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: capitalize;
+        display: inline-block;
+    }
+    .role-administrator {
+        background-color: #6E1F21;
+        color: white;
+    }
+    .role-doctor {
+        background-color: #e8f0fe;
+        color: #1967d2;
+    }
+    .role-receptionist {
+        background-color: #e6f4ea;
+        color: #137333;
+    }
+    .search-box {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+    .search-box input {
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--md-sys-color-outline);
+        font-size: 14px;
+    }
+</style>
+
+<div class="header-actions">
+    <div>
+        <h1 style="font-size: 28px; font-weight: 400; margin: 0;">User Management</h1>
+        <p style="color: #605d64; margin: 4px 0 0 0;">Create and manage system user accounts and assign roles.</p>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+        <form method="get" class="search-box">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search users...">
+            <button type="submit" style="padding: 8px 16px; background-color: #6E1F21; color: white; border: none; border-radius: 8px; cursor: pointer;">Search</button>
+        </form>
+        <a href="{% url 'user_create' %}" style="text-decoration: none;">
+            <md-filled-button>
+                <span slot="icon" class="material-symbols-rounded">person_add</span>
+                Add User
+            </md-filled-button>
+        </a>
+    </div>
+</div>
+
+<div class="m3-table-container">
+    <table class="m3-table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td><strong>{{ u.username }}</strong></td>
+                <td>{{ u.get_full_name|default:u.doctor_profile.name|default:"-" }}</td>
+                <td>{{ u.email|default:"-" }}</td>
+                <td>
+                    <span class="role-badge role-{{ u.doctor_profile.role|default:'receptionist' }}">
+                        {{ u.doctor_profile.get_role_display|default:u.doctor_profile.role|default:"Receptionist" }}
+                    </span>
+                </td>
+                <td>
+                    {% if u.is_active %}
+                        <span style="color: #137333; font-weight: 500;">Active</span>
+                    {% else %}
+                        <span style="color: #b3261e; font-weight: 500;">Inactive</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'user_update' u.id %}" style="margin-right: 8px; text-decoration: none;">
+                        <md-filled-tonal-button>Edit</md-filled-tonal-button>
+                    </a>
+                    {% if request.user.id != u.id %}
+                    <a href="{% url 'user_delete' u.id %}" style="text-decoration: none;">
+                        <md-outlined-button style="--md-outlined-button-label-text-color: #b3261e;">Delete</md-outlined-button>
+                    </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 32px; color: var(--md-sys-color-outline);">
+                    <span class="material-symbols-rounded" style="font-size: 48px; margin-bottom: 8px; display: block;">group_off</span>
+                    No user accounts found. Click "Add User" to create one.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

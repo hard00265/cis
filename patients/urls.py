@@ -8,4 +8,5 @@ urlpatterns = [
     path("new/", views.patient_create, name="patient_create"),
     path("<int:pk>/", views.patient_detail, name="patient_detail"),
     path("<int:pk>/edit/", views.patient_update, name="patient_update"),
-]
+    path("<int:pk>/delete/", views.patient_delete, name="patient_delete"),
+]

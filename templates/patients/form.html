@@ -2,7 +2,7 @@
 
 {% block title %}{% if object %}Edit Patient{% else %}New Patient{% endif %}{% endblock %}
 
-{% block content %}
+{% block inner_content %}
 <style>
     .form-container {
         max-width: 600px;
@@ -87,7 +87,7 @@
         </div>
 
         <div class="form-actions">
-            <a href="{% url 'patient_list' %}" style="text-decoration: none;">
+            <a href="{% url 'patients' %}" style="text-decoration: none;">
                 <md-text-button type="button">Cancel</md-text-button>
             </a>
             <md-filled-button type="submit">
