@@ -1,6 +1,6 @@
 {% extends 'layout.html' %}
 
-{% block title %}{% if object %}Edit Patient{% else %}New Patient{% endif %}{% endblock %}
+{% block title %}{% if patient %}Edit Patient{% else %}New Patient{% endif %}{% endblock %}
 
 {% block inner_content %}
 <style>
@@ -29,61 +29,87 @@
         border-top: 1px solid var(--md-sys-color-outline-variant, #CAC4D0);
         padding-top: 16px;
     }
-    md-outlined-text-field {
+    md-outlined-text-field, md-outlined-select {
         width: 100%;
+    }
+    .field-error {
+        color: #b3261e;
+        font-size: 12px;
+        margin-top: 4px;
     }
 </style>
 
 <h1 style="font-size: 28px; font-weight: 400; margin: 0;">
-    {% if object %}Edit Patient: {{ object.first_name }}{% else %}Register New Patient{% endif %}
+    {% if patient %}Edit Patient: {{ patient.first_name }}{% else %}Register New Patient{% endif %}
 </h1>
 
 <div class="form-container">
     <form method="POST" action="">
         {% csrf_token %}
-        
+
         <div class="form-grid">
-            <!-- If you are rendering standard Django forms manually -->
+
+            <!-- First Name -->
             <div>
-                <md-outlined-text-field 
-                    label="First Name" 
-                    name="first_name" 
-                    value="{{ form.first_name.value|default_if_none:'' }}" 
+                <md-outlined-text-field
+                    label="First Name"
+                    name="first_name"
+                    value="{{ form.first_name.value|default_if_none:'' }}"
                     required>
                 </md-outlined-text-field>
-                {{ form.first_name.errors }}
+                {% if form.first_name.errors %}<div class="field-error">{{ form.first_name.errors|join:", " }}</div>{% endif %}
             </div>
 
+            <!-- Last Name -->
             <div>
-                <md-outlined-text-field 
-                    label="Last Name" 
-                    name="last_name" 
-                    value="{{ form.last_name.value|default_if_none:'' }}" 
+                <md-outlined-text-field
+                    label="Last Name"
+                    name="last_name"
+                    value="{{ form.last_name.value|default_if_none:'' }}"
                     required>
                 </md-outlined-text-field>
-                {{ form.last_name.errors }}
+                {% if form.last_name.errors %}<div class="field-error">{{ form.last_name.errors|join:", " }}</div>{% endif %}
             </div>
 
-            <div class="full-width">
-                <md-outlined-text-field 
-                    label="Email Address" 
-                    name="email" 
-                    type="email"
-                    value="{{ form.email.value|default_if_none:'' }}">
+            <!-- Date of Birth -->
+            <div>
+                <md-outlined-text-field
+                    label="Date of Birth"
+                    name="dob"
+                    type="date"
+                    value="{{ form.dob.value|default_if_none:'' }}"
+                    required>
                 </md-outlined-text-field>
-                {{ form.email.errors }}
+                {% if form.dob.errors %}<div class="field-error">{{ form.dob.errors|join:", " }}</div>{% endif %}
             </div>
 
-            <div class="full-width">
-                <md-outlined-text-field 
-                    label="Medical History / Notes" 
-                    name="notes" 
-                    type="textarea"
-                    rows="4"
-                    value="{{ form.notes.value|default_if_none:'' }}">
-                </md-outlined-text-field>
-                {{ form.notes.errors }}
+            <!-- Gender -->
+            <div>
+                <md-outlined-select label="Gender" name="gender" required>
+                    <md-select-option value="">
+                        <div slot="headline">-- Select Gender --</div>
+                    </md-select-option>
+                    <md-select-option value="M" {% if form.gender.value == "M" %}selected{% endif %}>
+                        <div slot="headline">Male</div>
+                    </md-select-option>
+                    <md-select-option value="F" {% if form.gender.value == "F" %}selected{% endif %}>
+                        <div slot="headline">Female</div>
+                    </md-select-option>
+                </md-outlined-select>
+                {% if form.gender.errors %}<div class="field-error">{{ form.gender.errors|join:", " }}</div>{% endif %}
             </div>
+
+            <!-- Address -->
+            <div class="full-width">
+                <md-outlined-text-field
+                    label="Address"
+                    name="address"
+                    value="{{ form.address.value|default_if_none:'' }}"
+                    required>
+                </md-outlined-text-field>
+                {% if form.address.errors %}<div class="field-error">{{ form.address.errors|join:", " }}</div>{% endif %}
+            </div>
+
         </div>
 
         <div class="form-actions">
@@ -91,7 +117,7 @@
                 <md-text-button type="button">Cancel</md-text-button>
             </a>
             <md-filled-button type="submit">
-                {% if object %}Save Changes{% else %}Create Patient{% endif %}
+                {% if patient %}Save Changes{% else %}Register Patient{% endif %}
             </md-filled-button>
         </div>
     </form>

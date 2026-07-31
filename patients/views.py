@@ -45,10 +45,9 @@ def patient_create(request):
     if request.method == "POST":
         form = PatientForm(request.POST)
         if form.is_valid():
-            patient = form.save(commit=False)
-            patient.register()
-            messages.success(request, f"{patient.full_name} was registered successfully.")
-            return redirect("patients:detail", pk=patient.pk)
+            patient = form.save()
+            messages.success(request, f"{patient.first_name} {patient.last_name} was registered successfully.")
+            return redirect("patient_detail", pk=patient.pk)
     else:
         form = PatientForm()
     return render(request, "patients/form.html", {
@@ -63,9 +62,9 @@ def patient_update(request, pk):
     if request.method == "POST":
         form = PatientForm(request.POST, instance=patient)
         if form.is_valid():
-            patient.update(**form.cleaned_data)
-            messages.success(request, f"{patient.full_name} was updated.")
-            return redirect("patients:detail", pk=patient.pk)
+            patient = form.save()
+            messages.success(request, f"{patient.first_name} {patient.last_name} was updated.")
+            return redirect("patient_detail", pk=patient.pk)
     else:
         form = PatientForm(instance=patient)
     return render(request, "patients/form.html", {
@@ -79,7 +78,8 @@ def patient_update(request, pk):
 def patient_delete(request, pk):
     patient = get_object_or_404(Patient, pk=pk)
     if request.method == "POST":
+        name = f"{patient.first_name} {patient.last_name}"
         patient.delete()
-        messages.success(request, f"{patient.full_name} was deleted.")
-        return redirect("patients:patients")
+        messages.success(request, f"{name} was deleted.")
+        return redirect("patients")
     return render(request, "patients/delete.html", {"patient": patient})
